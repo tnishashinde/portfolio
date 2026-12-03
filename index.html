@@ -179,6 +179,10 @@ body:has(dialog[open]){overflow:hidden}
 .screen.small{width:min(34rem,92vw)}
 .screen{max-height:92vh;overflow:auto}
 .case .links{margin:1rem 0 2rem}
+.detail video{display:block;width:100%;border-radius:.5rem;background:var(--line)}
+.facts.cc{grid-template-columns:repeat(3,1fr)}
+.facts.cc .span2{grid-column:span 2}
+@media (max-width:40rem){.facts.cc{grid-template-columns:1fr}.facts.cc .span2{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -210,7 +214,7 @@ body:has(dialog[open]){overflow:hidden}
       <details open>
         <summary><span class="name">Project One</span><span class="tag">ScholarPath, Sep 2026 – Oct 2026</span></summary>
         <div class="detail">
-          <div class="thumb">Add an image or video here</div>
+          <video src="images/scholarpath-cover.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="ScholarPath preview"></video>
           <p>A university application management platform that helps students keep track of deadlines, requirements, documents, and application progress, all in one place.</p>
           <div class="links">
             <button type="button" class="know" data-dialog="case-1">Know more</button>
@@ -220,20 +224,10 @@ body:has(dialog[open]){overflow:hidden}
       <details>
         <summary><span class="name">Project Two</span><span class="tag">Couture Connect, 2024 – 2025</span></summary>
         <div class="detail">
-          <div class="thumb">Add an image or video here</div>
+          <video src="images/couture-connect-cover.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="Couture Connect preview"></video>
           <p>A clothing rental website designed for students who want to rent or lend clothes. It brings the whole experience together, from a landing page that introduces the idea to screens for uploading items, browsing listings, and renting. To make listing quicker, an integrated machine learning model suggests a category when a student uploads a photo of their item.</p>
           <div class="links">
             <button type="button" class="know" data-dialog="case-2">Know more</button>
-          </div>
-        </div>
-      </details>
-      <details>
-        <summary><span class="name">Project Three</span><span class="tag">Brand identity, 2026</span></summary>
-        <div class="detail">
-          <div class="thumb">Add an image or video here</div>
-          <p>Write your own text here.</p>
-          <div class="links">
-            <button type="button" class="know" data-dialog="case-3">Know more</button>
           </div>
         </div>
       </details>
@@ -314,7 +308,7 @@ body:has(dialog[open]){overflow:hidden}
       <div><dt>Description</dt><dd>EdTech, Case Study, Web App, UI/UX Design</dd></div>
     </dl>
     <nav class="jump" aria-label="Jump to section"><button type="button" data-jump="sp-overview">Overview</button><button type="button" data-jump="sp-problem">Problem</button><button type="button" data-jump="sp-goals">Design goals</button><button type="button" data-jump="sp-creative">Creative process</button><button type="button" data-jump="sp-wireframe">Wireframe</button><button type="button" data-jump="sp-final">Final Design</button><button type="button" data-jump="sp-outcome">Outcome</button></nav>
-    <div class="thumb big">Cover image or video</div>
+    <video src="images/scholarpath-cover.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="ScholarPath preview"></video>
     <!-- Each section: a heading with an id, then text, images (.thumb placeholders) or lists. Copy a block to add more. -->
     <h3 id="sp-overview">Overview</h3>
     <p>ScholarPath is a university application management platform that simplifies a complex process. By consolidating deadlines, required documents, and progress tracking, it gives students a clear, organised path through their applications.</p>
@@ -393,18 +387,21 @@ body:has(dialog[open]){overflow:hidden}
     <p class="tag">2024 – 2025</p>
     <h2 class="case-title" id="case-2-title">Couture Connect</h2>
     <p class="lead">A clothing rental website designed for students who want to rent or lend clothes. It brings the whole experience together, from a landing page that introduces the idea to screens for uploading items, browsing listings, and renting. To make listing quicker, an integrated machine learning model suggests a category when a student uploads a photo of their item.</p>
-    <dl class="facts">
-      <div><dt>Role</dt><dd>UX Design, Frontend Design, User Flow Design, ML Model Integration</dd></div>
+    <dl class="facts cc">
+      <div class="span2"><dt>Role</dt><dd>UX Design, Frontend Design, User Flow Design, ML Model Integration</dd></div>
       <div><dt>Timeline</dt><dd>2024 – 2025</dd></div>
-      <div><dt>Tools</dt><dd>Add tools used</dd></div>
+      <div class="span2"><dt>Tools</dt><dd>Software: Windows/Linux/macOS operating system, Python 3.8 or above, a web browser (Chrome/Firefox) for the frontend, and the following Python libraries: Flask, TensorFlow/Keras, NumPy, Pillow, and Werkzeug.</dd></div>
       <div><dt>Team size</dt><dd>3</dd></div>
     </dl>
-    <div class="thumb big">Cover image or video</div>
-    <h3>Overview</h3>
-    <p>Write your text here.</p>
-    <h3>Process</h3>
-    <div class="thumb">Replace with an image: &lt;img src="images/your-file.jpg" alt="Describe it"&gt;</div>
-    <p>Write your text here.</p>
+    <nav class="jump" aria-label="Jump to section"><button type="button" data-jump="cc-overview">Overview</button><button type="button" data-jump="cc-process">Process</button><button type="button" data-jump="cc-final">Final Design</button></nav>
+    <video src="images/couture-connect-cover.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="Couture Connect preview"></video>
+    <h3 id="cc-overview">Overview</h3>
+    <p>Couture Connect is a clothing rental website for students who want to rent or lend clothes. Working in a team of three, I helped design and build a working prototype that covers the whole experience: a landing page that introduces the idea, screens for uploading items, browsing listings, and renting, and a machine learning model that suggests a category when a student uploads a photo. My role was UX design, frontend design, user flow design, and integrating the ML model.</p>
+    <h3 id="cc-process">Process</h3>
+    <p>I started by mapping the user flow from the landing page to uploading an item, browsing listings, and renting one, so each step led clearly to the next.</p>
+    <p>I then designed the frontend as a dark, fashion-focused interface: a full-width photo on the landing page, simple outlined buttons, and listing cards that show the name, price, and owner at a glance. Small details carry status, such as a disabled “Rented” button once an item is taken and a category badge on each listing.</p>
+    <p>To make listing quicker, I integrated a small image-classification model trained on the Fashion-MNIST dataset. When a student uploads a photo, the app suggests one of ten clothing categories along with a confidence score, which appears on the listing card. The site runs on Python and Flask, with the model built in TensorFlow and Keras.</p>
+
     <h3 id="cc-final">Final Design</h3>
     <div class="gallery">
       <img loading="lazy" decoding="async" src="cc%20images/CC%20Home%20Page.png" alt="Couture Connect landing page">
@@ -417,31 +414,6 @@ body:has(dialog[open]){overflow:hidden}
         <button type="button" class="enlarge">⤢ Enlarge</button>
       </figure>
     </div>
-
-    <h3>Outcome</h3>
-    <p>Write your text here.</p>
-  </div>
-</dialog>
-<dialog class="case" id="case-3" aria-labelledby="case-3-title">
-  <div class="case-inner">
-    <button type="button" class="close" aria-label="Close">Close ✕</button>
-    <p class="tag">2026</p>
-    <h2 class="case-title" id="case-3-title">Project Three</h2>
-    <p class="lead">Write your own text here.</p>
-    <dl class="facts">
-      <div><dt>Role</dt><dd>Add your role</dd></div>
-      <div><dt>Timeline</dt><dd>Add dates</dd></div>
-      <div><dt>Tools</dt><dd>Add tools used</dd></div>
-      <div><dt>Team</dt><dd>Add team size</dd></div>
-    </dl>
-    <div class="thumb big">Cover image or video</div>
-    <h3>Overview</h3>
-    <p>Write your text here.</p>
-    <h3>Process</h3>
-    <div class="thumb">Replace with an image: &lt;img src="images/your-file.jpg" alt="Describe it"&gt;</div>
-    <p>Write your text here.</p>
-    <h3>Outcome</h3>
-    <p>Write your text here.</p>
   </div>
 </dialog>
 
