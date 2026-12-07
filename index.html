@@ -1,3 +1,10 @@
+
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,15 +16,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#dcd7dc; --ink:#3b1d2a; --muted:#5d4452; --line:#c7bcc6;
-  --accent:#6b2d44; --on-accent:#fdf4f8;
-  --mauve:#b48aa0;
+  --paper:#E2DDE3; --ink:#0F0406; --muted:#462831; --line:#CBC3CE;
+  --accent:#7E5758; --on-accent:#E2DDE3;
+  --mauve:#95929C;
   --display:"Bricolage Grotesque",system-ui,sans-serif;
   --body:"Figtree",system-ui,sans-serif;
   box-sizing:border-box;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#0F0406;--ink:#E2DDE3;--muted:#B5AEB8;--line:#462831;--accent:#95929C;--on-accent:#0F0406;--mauve:#7E5758}
 }
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-behavior:smooth}
@@ -35,10 +44,11 @@ nav a:hover{color:var(--ink)}
 /* hero: the one memorable thing – huge type that thickens on hover */
 .hero{padding:clamp(3rem,10vw,8rem) 0 clamp(3rem,8vw,6rem)}
 .hero h1{
-  margin:0;font:400 clamp(3rem,8vw,6.25rem)/1.15 "Pacifico",cursive;letter-spacing:0;
+  margin:0;font:300 clamp(2.75rem,10vw,8rem)/.9 var(--display);letter-spacing:-.04em;
+  font-variation-settings:"opsz" 96;
 }
-.hero h1 span{display:inline-block;transition:transform .25s ease,color .25s ease}
-.hero h1 span:hover{transform:translateY(-8px) rotate(-4deg);color:var(--accent)}
+.hero h1 span{display:inline-block;transition:font-weight .35s ease}
+.hero h1 span:hover{font-weight:800}
 .hero p{max-width:34rem;margin:2rem 0 0;font-size:1.25rem}
 .cta{display:inline-block;margin-top:2rem;padding:.85rem 1.5rem;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none}
 .cta:hover{filter:brightness(1.1)}
@@ -180,76 +190,9 @@ body:has(dialog[open]){overflow:hidden}
 .facts.cc{grid-template-columns:repeat(3,1fr)}
 .facts.cc .span2{grid-column:span 2}
 @media (max-width:40rem){.facts.cc{grid-template-columns:1fr}.facts.cc .span2{grid-column:auto}}
-
-.hero{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
-.hero-text{min-width:0}
-.hero-art img{display:block;height:clamp(300px,50vw,560px);width:auto;animation:sway 5s ease-in-out infinite}
-@keyframes sway{50%{transform:translateY(-8px) rotate(1deg)}}
-@media (max-width:42rem){.hero{grid-template-columns:1fr}.hero-art img{height:280px;margin:0 auto}}
-@media (prefers-reduced-motion:reduce){.hero-art img{animation:none}}
-.bust{display:block;width:min(100%,300px);height:auto;margin-top:1.25rem}
-.deco{display:block;width:min(200px,50%);height:auto;margin-top:1.5rem}
-.deco.fl{float:right;margin:0 0 1rem 1rem;width:clamp(90px,20vw,170px)}
-section::after{content:"";display:block;clear:both}
-
-body{position:relative}
-.stars{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
-.stars img{position:absolute;width:calc(var(--s)*1px);height:auto;transform:rotate(var(--r))}
-@media (max-width:42rem){.stars img{width:calc(var(--s)*.55px)}.stars img:nth-child(n+24){display:none}}
-.about-text{min-width:0}
-.about-top .caps{max-width:40rem}
-.bust{width:min(100%,380px);margin:0 auto}
-@media(min-width:48rem){.about-top{grid-template-columns:1.5fr 1fr;align-items:center}}
 </style>
 </head>
 <body>
-<div class="stars" aria-hidden="true">
-<img src="art/star-pink.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:32;--r:-28deg;left:55.8%;top:0.9%">
-<img src="art/star-black.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:32;--r:11deg;left:67.8%;top:3.2%">
-<img src="art/star-leopard.webp" alt="" loading="lazy" decoding="async" style="--s:156;--r:20deg;left:-70px;top:6.4%">
-<img src="art/star-polka.webp" alt="" loading="lazy" decoding="async" style="--s:153;--r:1deg;right:-69px;top:7.3%">
-<img src="art/star-pink.webp" alt="" loading="lazy" decoding="async" style="--s:85;--r:5deg;left:-21px;top:9.7%">
-<img src="art/star-black.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:26;--r:9deg;left:45.0%;top:11.8%">
-<img src="art/star-leopard.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:50;--r:27deg;left:76.1%;top:14.9%">
-<img src="art/star-polka.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:28;--r:-23deg;left:42.3%;top:16.3%">
-<img src="art/star-pink.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:31;--r:-5deg;left:49.7%;top:18.4%">
-<img src="art/star-black.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:26;--r:16deg;left:33.6%;top:21.9%">
-<img src="art/star-leopard.webp" alt="" loading="lazy" decoding="async" style="--s:76;--r:-8deg;left:-19px;top:23.4%">
-<img src="art/star-polka.webp" alt="" loading="lazy" decoding="async" style="--s:80;--r:12deg;right:-20px;top:25.2%">
-<img src="art/star-pink.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:34;--r:2deg;left:66.1%;top:27.2%">
-<img src="art/star-black.webp" alt="" loading="lazy" decoding="async" style="--s:181;--r:10deg;left:-81px;top:29.4%">
-<img src="art/star-leopard.webp" alt="" loading="lazy" decoding="async" style="--s:70;--r:-13deg;left:-18px;top:32.3%">
-<img src="art/star-polka.webp" alt="" loading="lazy" decoding="async" style="--s:106;--r:-12deg;left:-26px;top:34.9%">
-<img src="art/star-pink.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:45;--r:-25deg;left:41.2%;top:36.6%">
-<img src="art/star-black.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:53;--r:23deg;left:61.4%;top:39.7%">
-<img src="art/star-leopard.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:50;--r:-20deg;left:80.0%;top:41.1%">
-<img src="art/star-polka.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:31;--r:-20deg;left:54.5%;top:44.2%">
-<img src="art/star-pink.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:45;--r:-22deg;left:75.3%;top:45.8%">
-<img src="art/star-black.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:30;--r:-25deg;left:36.7%;top:47.2%">
-<img src="art/star-leopard.webp" alt="" loading="lazy" decoding="async" style="--s:182;--r:1deg;left:-82px;top:50.6%">
-<img src="art/star-polka.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:56;--r:-18deg;left:59.7%;top:53.0%">
-<img src="art/star-pink.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:30;--r:3deg;left:44.2%;top:55.3%">
-<img src="art/star-black.webp" alt="" loading="lazy" decoding="async" style="--s:93;--r:-11deg;left:-23px;top:57.0%">
-<img src="art/star-leopard.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:30;--r:-19deg;left:39.6%;top:58.5%">
-<img src="art/star-polka.webp" alt="" loading="lazy" decoding="async" style="--s:217;--r:6deg;right:-98px;top:60.4%">
-<img src="art/star-pink.webp" alt="" loading="lazy" decoding="async" style="--s:77;--r:3deg;right:-19px;top:64.2%">
-<img src="art/star-black.webp" alt="" loading="lazy" decoding="async" style="--s:209;--r:3deg;left:-94px;top:66.2%">
-<img src="art/star-leopard.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:51;--r:27deg;left:74.7%;top:67.4%">
-<img src="art/star-polka.webp" alt="" loading="lazy" decoding="async" style="--s:31;--r:22deg;left:7.9%;top:70.0%">
-<img src="art/star-pink.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:38;--r:14deg;left:66.6%;top:72.7%">
-<img src="art/star-black.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:55;--r:7deg;left:30.4%;top:73.6%">
-<img src="art/star-leopard.webp" alt="" loading="lazy" decoding="async" style="--s:195;--r:3deg;left:-88px;top:77.0%">
-<img src="art/star-polka.webp" alt="" loading="lazy" decoding="async" style="--s:32;--r:17deg;left:93.2%;top:78.5%">
-<img src="art/star-pink.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:53;--r:13deg;left:89.9%;top:80.7%">
-<img src="art/star-black.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:50;--r:2deg;left:81.2%;top:82.8%">
-<img src="art/star-leopard.webp" alt="" loading="lazy" decoding="async" style="--s:85;--r:14deg;left:-21px;top:85.6%">
-<img src="art/star-polka.webp" alt="" loading="lazy" decoding="async" style="--s:104;--r:4deg;left:-26px;top:87.4%">
-<img src="art/star-pink.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:40;--r:-6deg;left:76.2%;top:90.3%">
-<img src="art/star-black.webp" alt="" loading="lazy" decoding="async" style="--s:94;--r:25deg;left:-24px;top:91.8%">
-<img src="art/star-leopard.webp" alt="" loading="lazy" decoding="async" style="opacity:.4;--s:39;--r:-17deg;left:87.8%;top:94.3%">
-<img src="art/star-polka.webp" alt="" loading="lazy" decoding="async" style="--s:116;--r:-5deg;right:-29px;top:97.3%">
-<img src="art/star-pink.webp" alt="" loading="lazy" decoding="async" style="--s:100;--r:5deg;right:-25px;top:99.7%">
-</div>
 <div class="wrap">
   <header>
     <a class="logo" href="#top">TS.</a>
@@ -264,21 +207,17 @@ body{position:relative}
   <main id="top">
     <!-- EDIT: your name and one-line pitch -->
     <div class="hero">
-      <div class="hero-text">
-      <h1 aria-label="Hii I’m Tanisha"><span>H</span><span>i</span><span>i</span> <span>I</span><span>’</span><span>m</span> <span>T</span><span>a</span><span>n</span><span>i</span><span>s</span><span>h</span><span>a</span></h1>
+      <h1 aria-label="Tanisha Shinde"><span>T</span><span>a</span><span>n</span><span>i</span><span>s</span><span>h</span><span>a</span> <span>S</span><span>h</span><span>i</span><span>n</span><span>d</span><span>e</span></h1>
       <p>Welcome to my portfolio! A collection of my explorations, ideas, and ongoing journey into UX and interaction design.</p>
       <p class="sub">I’m drawn to the little things that shape how we experience the world: how people think, what influences their decisions, and how the things we interact with every day make us feel.</p>
       <div class="actions">
         <a class="cta" href="#work">See my work</a><a class="cta ghost" href="resume.pdf" download>Download resume</a>
       </div>
-      </div>
-      <div class="hero-art"><img src="art/princess-full.webp" alt="Illustration of a princess in a polka-dot dress, tiara and black mary janes" decoding="async"></div>
     </div>
 
     <!-- EDIT: one <details> per project. Click a row to expand it. -->
     <section id="work">
       <h2>Selected Work</h2>
-      <img class="deco fl" src="art/camera.webp" alt="" loading="lazy" decoding="async">
       <details open>
         <summary><span class="name">Project One</span><span class="tag">ScholarPath, Sep 2026 – Oct 2026</span></summary>
         <div class="detail">
@@ -303,13 +242,12 @@ body{position:relative}
 
     <section id="about">
       <div class="about-top">
-        <div class="about-text"><h2 class="script">About Me</h2>
+        <h2 class="script">About Me</h2>
         <div class="caps">
           <p>I’m a Computer Applications student with a growing interest in UX design and the ways technology shapes our everyday experiences. I’m curious about people: how they think, what influences their decisions, and how small details can change the way they interact with the world around them.</p>
           <p>Outside academics, I’m drawn to films, storytelling, photography, and the psychology behind characters and their choices. These interests constantly influence how I observe the world, interpret experiences, and approach creative ideas.</p>
           <p>I’m currently exploring the intersection of human behaviour, research, and interaction design, with the goal of creating digital experiences that are thoughtful, intuitive, and accessible.</p>
-        </div></div>
-        <img class="bust" src="art/princess-closeup.webp" alt="Close-up illustration of a princess with wavy dark hair and a jewelled tiara" loading="lazy" decoding="async">
+        </div>
       </div>
       <div class="about-bottom">
         <div>
@@ -330,7 +268,6 @@ body{position:relative}
           <ul class="skills">
             <li>Programming &amp; Web Development</li><li>Designing</li><li>Video Editing</li><li>User Research</li><li>Visual Design</li><li>Prototyping</li><li>Frontend Coding</li><li>Content Writing</li><li>Visual Communication</li>
           </ul>
-          <img class="deco" src="art/laptop-bow.webp" alt="" loading="lazy" decoding="async">
         </div>
         <div>
           <h2>Experience</h2>
@@ -338,14 +275,12 @@ body{position:relative}
             <li><b>Computer Application Product Design Intern</b><small>AppCarter Software Pvt. Ltd. · Jun 2026 to Aug 2026</small></li>
             <li><b>Social Media Design &amp; Visual Content Creator</b><small>Hover Creative Studio · Oct 2026 to Present</small></li>
           </ol>
-          <img class="deco" src="art/notebook-pen.webp" alt="" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
 
     <section id="education" class="edu">
       <h2>Education</h2>
-      <img class="deco fl" src="art/grad-cap.webp" alt="" loading="lazy" decoding="async">
       <b>Bachelor of Computer Applications (Honours)</b>
       <p>MIT World Peace University, Pune, India · 2023 – 2027</p>
       <b>Higher Secondary Education</b>
@@ -356,7 +291,6 @@ body{position:relative}
 
     <section id="contact" class="contact">
       <h2>Contact</h2>
-      <img class="deco fl" src="art/envelope.webp" alt="" loading="lazy" decoding="async">
       <a class="big" href="mailto:tnishashinde@gmail.com">tnishashinde@gmail.com</a>
       <div class="social">
         <a href="https://www.linkedin.com/in/tanisha-shinde-99727b327?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener">LinkedIn</a>
